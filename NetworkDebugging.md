@@ -1,3 +1,4 @@
+1.
 For non-interactive apps, it makes to enable CONFIG_NET_SHELL, then shell can be used in parallel with the main app functioning:
 
 ~~~
@@ -16,4 +17,5 @@ Address		Count	Name
 0x0041b3ac	16	TX DATA
 ~~~
 
+2.
 net_pkt's live in memory slabs (fixed-size-alloc memory containers), separately for RX and TX packets. net_buf's live in memory pools (var-size-alloc memory containers), also separately for RX and TX (shown as RX DATA and TX DATA) above.
