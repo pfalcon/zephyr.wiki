@@ -15,3 +15,5 @@ Address		Count	Name
 0x0041b38c	16	RX DATA
 0x0041b3ac	16	TX DATA
 ~~~
+
+net_pkt's live in memory slabs (fixed-size-alloc memory containers), separately for RX and TX packets. net_buf's live in memory pools (var-size-alloc memory containers), also separately for RX and TX (shown as RX DATA and TX DATA) above.
