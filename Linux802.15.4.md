@@ -20,3 +20,30 @@ Configuring Linux:
 8. Make sure that both interfaces are up: `sudo ifconfig wpan0 up`, sudo `ifconfig lowpan0 up`.
 9. Configure Zephyr's standard sample IPv6 address: `sudo ip address add 2001:db8::2/64 dev lowpan0`
 10. Verify that the device can be pinged: `ping6 -I lowpan0 2001:db8::1`, then `ping6 2001:db8::1`.
+
+Script for more or less automated setup:
+~~~
+set -ex
+
+PHY=$1
+WPAN=$2
+
+if [ -z "$PHY" ]; then
+    PHY=$(./iwpan phy | awk '/^wpan_phy/ {print $2}')
+fi
+
+if [ -z "$WPAN" ]; then
+    WPAN=$(./iwpan dev | awk '/Interface/ {print $2}')
+fi
+
+ifconfig lowpan0 down
+ifconfig wpan0 down
+./iwpan phy $PHY set channel 0 26
+./iwpan dev $WPAN set pan_id 0xabcd
+ip link add link wpan0 name lowpan0 type lowpan || true
+ifconfig wpan0 up
+ifconfig lowpan0 up
+ip address add 2001:db8::2/64 dev lowpan0
+
+ping6 2001:db8::1
+~~~
