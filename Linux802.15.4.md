@@ -4,6 +4,10 @@ Reference hardware:
 * ["ATUSB" dongle](http://downloads.qi-hardware.com/people/werner/wpan/web/) on Linux side
 * BOARD=frdm_kw41z on Zephyr side
 
+Zephyr side:
+
+`samples/net/ieee802154` or `samples/net/echo_server` (the latter lacks frdm_kw41z config in the mainline so far).
+
 Configuring Linux:
 
 1. An older way to configure 802.15.4 interfaces/subsysem is `lowpan-tools` package (`iz`, etc. executable). That's what e.g. Ubuntu 16.04 ships. But it's not flexible enough for our use, e.g. it doesn't allow to configure 15.4 channel number and other similar params.  
