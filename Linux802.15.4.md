@@ -13,6 +13,6 @@ Configuring Linux:
 5. Configure channel to used by default by Zephyr: `sudo iwpan phy phy0 set channel 0 26`.
 6. Configure PAN ID to used by default by Zephyr: `sudo iwpan dev wpan0 set pan_id 0xabcd`.
 7. `wpan0` is an 15.4 interface, not suitable for IP networking directly (one sign of that is that it has 15.4 MTU, ~ 127). For IPv6 networking, we need to wrap it in 6LoWPAN interface: `ip link add link wpan0 name lowpan0 type lowpan`. Created `lowpan0` interface will have the standard IPv6 MTU (1280), can have IPv6 addresses configured, etc.
-8. Make sure that both interfaces are up: `sudo ifconfig wpan0 up`, sudo ifconfig lowpan0 up.
+8. Make sure that both interfaces are up: `sudo ifconfig wpan0 up`, sudo `ifconfig lowpan0 up`.
 9. Configure Zephyr's standard sample IPv6 address: `sudo ip address add 2001:db8::2/64 dev lowpan0`
 10. Verify that the device can be pinged: `ping6 -I lowpan0 2001:db8::1`, then `ping6 2001:db8::1`.
