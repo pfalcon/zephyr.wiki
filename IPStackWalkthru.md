@@ -18,3 +18,10 @@ Before analyzing this question, a short reminder of Zephyr threads and prioritie
 4. By default (Kconfig-configurable), system workqueue thread has a priority of -1, i.e. the lowest cooperative priority.
 5. Default RX and TX threads (num TC=1) have priority of K_PRIO_COOP(7). For a default case of 16 total levels of cooperative priorities, that's equivalent to absolute priority of -9.
 6. Default (Kconfig-configurable) main thread priority is 0.
+
+Thus, we have following situation:
+
+1. The user thread can be preempted by system workqueue or RX/TX threads at any time. Note that as mentioned above, large share of send path processing happens in the user thread.
+2. However, system workqueue thread vs RX vs TX threads can't preempt each other, being cooperative. Thus, they're free from concurrency artifacts.
+3. However, the fact that some delayed processing happens in system workqueue, which has lower priority than RX/TX threads, may be not ideal. For example, if delayed processing includes clean up for resources, with high RX/TX threads activity, this clean up may be postponed (because lower-priority thread isn't scheduled, if higher-level thread(s) can run).
+4. User receive callback happens in the context of high-priority cooperative thread.
