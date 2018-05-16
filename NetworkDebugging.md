@@ -11,7 +11,7 @@ service avahi-daemon stop
 
 ## Network shell
 
-For non-interactive apps, it makes to enable CONFIG_NET_SHELL, then shell can be used in parallel with the main app functioning:
+For non-interactive apps, it makes sense to enable CONFIG_NET_SHELL, then shell can be used in parallel with the main app functioning:
 
 ~~~
 shell> select net  
