@@ -2,7 +2,11 @@
 Setup per http://docs.zephyrproject.org/subsystems/networking/qemu_setup.html (including http://docs.zephyrproject.org/subsystems/networking/qemu_setup.html#setting-up-zephyr-and-nat-masquerading-on-qemu-host-to-access-internet). Make sure that the entire file is downloaded. Then make sure it's downloaded 3 times (total xfer: ~20MB). Ideally, larger total xfer should be tested, but as it is slow, that takes a lot of time.
 
 ### 1.2. samples/net/sockets/big_http_download with frdm_k64f/Ethernet
+The frdm_k64f board connected with an Ethernet cable directly to the development host. 
 The testing is per above. (Keep in mind that loop-slip-tap.sh and friends [should be stopped](http://docs.zephyrproject.org/subsystems/networking/qemu_setup.html#step-5-stop-supporting-daemons), but NAT/DNS setup is still required.
+
+### 1.3. samples/net/sockets/big_http_download with frdm_k64f/Ethernet to router
+The frdm_k64f board connected with an Ethernet cable to a router with DHCPv4 server. At least https://github.com/zephyrproject-rtos/zephyr/commit/0b76b12837deb995077bf026de01a6e9a9e50dfe required. The testing is per above. 
 
 ### 2.1. samples/net/sockets/dumb_http_server with qemu_x86
 Setup per 1.1. Test on the host with `ab -n1000 http://192.0.2.1:8080/`. All 1000 requests should be served, without extraordinary delays. Sample reference output:
